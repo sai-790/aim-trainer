@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim Trainer</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#222;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin:20px;
+}
+
+#gameArea{
+    width:800px;
+    height:500px;
+    margin:auto;
+    border:3px solid white;
+    background:#333;
+    position:relative;
+    overflow:hidden;
+}
+
+.target{
+    width:50px;
+    height:50px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+    cursor:pointer;
+}
+
+#info{
+    margin:15px;
+    font-size:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<h1>Aim Trainer</h1>
+
+<div id="info">
+Score: <span id="score">0</span> |
+Time: <span id="time">30</span>
+</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea"></div>
+
+<script>
+const gameArea=document.getElementById("gameArea");
+const scoreDisplay=document.getElementById("score");
+const timeDisplay=document.getElementById("time");
+
+let score=0;
+let time=30;
+let timer;
+let target;
+
+function createTarget(){
+
+    if(target) target.remove();
+
+    target=document.createElement("div");
+    target.classList.add("target");
+
+    let x=Math.random()*(750);
+    let y=Math.random()*(450);
+
+    target.style.left=x+"px";
+    target.style.top=y+"px";
+
+    target.onclick=function(){
+        score++;
+        scoreDisplay.innerText=score;
+        createTarget();
+    }
+
+    gameArea.appendChild(target);
+}
+
+function startGame(){
+
+    score=0;
+    time=30;
+
+    scoreDisplay.innerText=score;
+    timeDisplay.innerText=time;
+
+    createTarget();
+
+    clearInterval(timer);
+
+    timer=setInterval(()=>{
+        time--;
+        timeDisplay.innerText=time;
+
+        if(time<=0){
+            clearInterval(timer);
+            if(target) target.remove();
+            alert("Game Over!\nYour Score: "+score);
+        }
+
+    },1000);
+}
+</script>
+
+</body>
+</html>
